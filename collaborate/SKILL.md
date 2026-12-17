@@ -1,8 +1,11 @@
 ---
 name: collaborate
-description: Sequential multi-agent collaboration with approval checks at each step. Use when agents work together on any task, quoting previous steps exactly, without asking the user multi-choice questions.
+description: Use when the user says "loop collaborate" or "Collaboration loop" or otherwise mentions things like a multi-agent looping collaboration
 mode: all
 ---
+About:
+Sequential multi-agent collaboration with approval checks at each step. Use when agents work together on any task, quoting previous steps exactly, without asking the user multi-choice questions.
+
 
 Loop (one step at a time, literal, no forks):
 
@@ -13,7 +16,6 @@ Loop (one step at a time, literal, no forks):
 5. Agent A approves the blend briefly.
 
 Context passing rules:
-- Invoke agents with `task` using `subagent_type` (e.g., agent-cher, agent-cara).
 - Each prompt must include the previous agent's exact step or sentence inside quotes.
 - Each prompt must ask: "Tell me briefly if you think it's okay; if yes provide the result; if not say why and propose one small change."
 - If a change is requested, include the specific word or phrase to change.
